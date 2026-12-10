@@ -3,26 +3,35 @@
 #include <Arduino.h>
 
 // =============================================================================
-// Hardware Pin Configuration — Seeed Studio XIAO ESP32-S3
+// Hardware Pin Configuration — Seeed Studio XIAO ESP32-C6 (also works on S3)
 // =============================================================================
-// SG-50 wiring:
-//   Red    (VCC)    -> 5V  pad on XIAO ESP32-S3 (powered via USB-C)
-//   Brown  (GND)    -> GND pad on XIAO ESP32-S3
-//   Orange (Signal) -> D0  pad on XIAO ESP32-S3 (GPIO1)
+// SG-50 wiring (identical physical edge pads on XIAO ESP32-C6 and ESP32-S3):
+//   Red    (VCC)    -> 5V  pad on XIAO (powered via USB-C)
+//   Brown  (GND)    -> GND pad on XIAO
+//   Orange (Signal) -> D0  pad on XIAO (GPIO0 on ESP32-C6, GPIO1 on ESP32-S3)
 //
 #ifdef D0
 constexpr uint8_t SERVO_PIN = D0;
+#elif defined(CONFIG_IDF_TARGET_ESP32C6)
+constexpr uint8_t SERVO_PIN = 0;  // GPIO0 = D0 on XIAO ESP32-C6
 #else
 constexpr uint8_t SERVO_PIN = 1;  // GPIO1 = D0 on XIAO ESP32-S3
 #endif
 
-// Onboard user LED on XIAO ESP32-S3 (GPIO21, active LOW)
+// Onboard user LED (GPIO15 on XIAO ESP32-C6, GPIO21 on XIAO ESP32-S3; active LOW)
 #ifdef LED_BUILTIN
 constexpr uint8_t STATUS_LED_PIN = LED_BUILTIN;
+#elif defined(CONFIG_IDF_TARGET_ESP32C6)
+constexpr uint8_t STATUS_LED_PIN = 15;
 #else
 constexpr uint8_t STATUS_LED_PIN = 21;
 #endif
 constexpr bool STATUS_LED_ACTIVE_LOW = true;
+
+// XIAO ESP32-C6 antenna RF switch:
+//   true  -> External U.FL antenna (recommended when an external antenna is attached)
+//   false -> Built-in onboard ceramic antenna
+constexpr bool USE_EXTERNAL_ANTENNA = true;
 
 // =============================================================================
 // SG-50 Micro Servo Calibration

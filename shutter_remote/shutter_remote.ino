@@ -339,6 +339,33 @@ static void pollSerial() {
 }
 
 // =============================================================================
+// XIAO ESP32-C6 RF Antenna Switch Helper
+// =============================================================================
+static void configureAntennaSwitch() {
+#if defined(ARDUINO_XIAO_ESP32C6) || defined(CONFIG_IDF_TARGET_ESP32C6)
+  #ifdef WIFI_ENABLE
+    constexpr uint8_t RF_SWITCH_ENABLE_PIN = WIFI_ENABLE;
+  #else
+    constexpr uint8_t RF_SWITCH_ENABLE_PIN = 3;   // GPIO3 enables RF switch on XIAO ESP32-C6
+  #endif
+  #ifdef WIFI_ANT_CONFIG
+    constexpr uint8_t RF_ANT_SELECT_PIN = WIFI_ANT_CONFIG;
+  #else
+    constexpr uint8_t RF_ANT_SELECT_PIN = 14;     // GPIO14 selects antenna (HIGH=external, LOW=internal)
+  #endif
+
+  pinMode(RF_SWITCH_ENABLE_PIN, OUTPUT);
+  digitalWrite(RF_SWITCH_ENABLE_PIN, LOW);        // Activate RF switch power
+  delay(100);
+  pinMode(RF_ANT_SELECT_PIN, OUTPUT);
+  digitalWrite(RF_ANT_SELECT_PIN, USE_EXTERNAL_ANTENNA ? HIGH : LOW);
+
+  Serial.printf("[RF] XIAO ESP32-C6 antenna set to: %s\n",
+                USE_EXTERNAL_ANTENNA ? "EXTERNAL (U.FL)" : "INTERNAL (ceramic)");
+#endif
+}
+
+// =============================================================================
 // Arduino Entry Points (Auto-run on every power-up / reboot)
 // =============================================================================
 void setup() {
@@ -357,7 +384,10 @@ void setup() {
     delay(10);
   }
 
-  Serial.println("\n=== ESP32-S3 Rolling Shutter Remote Trigger ===");
+  Serial.println("\n=== XIAO ESP32 Rolling Shutter Remote Trigger ===");
+
+  // Select external/internal antenna on XIAO ESP32-C6 before starting Wi-Fi
+  configureAntennaSwitch();
 
   // Center servo immediately on boot and detach PWM
   moveServoToNeutral();
