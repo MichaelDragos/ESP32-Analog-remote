@@ -1,0 +1,11 @@
+# Local Wi-Fi credentials (copy from shutter_remote/secrets.example.h)
+shutter_remote/secrets.h
+
+# PlatformIO / IDE / OS build artifacts
+.pio/
+.vscode/
+*.bin
+*.elf
+*.map
+.DS_Store
+Thumbs.db
