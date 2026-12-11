@@ -4,6 +4,10 @@ Automated rolling-shutter remote button pusher built with a **Seeed Studio XIAO 
 
 The SG-50 uses a double-sided horn positioned over the remote's **UP (`^`)** and **DOWN (`v`)** buttons. On every boot, the ESP32 connects to Wi-Fi, syncs **Eastern European Time (EET/EEST with automatic Daylight Saving Time)** over NTP, and presses the UP/DOWN buttons at your configured daily hours.
 
+<p align="center">
+  <img src="images/assembled_remote.jpg" alt="Assembled XIAO ESP32-C6 and SG-50 rolling shutter remote trigger" width="480" />
+</p>
+
 ## Features
 
 - **Zero third-party libraries** — uses only the built-in ESP32 Arduino core (`WiFi`, `time`, hardware `LEDC` PWM), compatible with Arduino-ESP32 core **v2.x** and **v3.x**.
